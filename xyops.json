@@ -1,0 +1,178 @@
+{
+	"type": "xypdf",
+	"description": "xyOps Portable Data Object",
+	"version": "1.0",
+	"xyops": "1.0.90",
+	"items": [
+		{
+			"type": "plugin",
+			"data": {
+				"id": "pmaidiag1x9d7kq2",
+				"title": "AI Diagnosis",
+				"enabled": true,
+				"type": "event",
+				"command": "npx -y @pixlcore/xyplug-ai-diagnosis@1.0.0",
+				"script": "",
+				"kill": "all",
+				"notes": "Investigate failed xyOps jobs and workflows with bounded, read-only AI analysis.",
+				"icon": "stethoscope",
+				"params": [
+					{
+						"id": "group_ai",
+						"title": "AI Investigation",
+						"type": "group",
+						"caption": "Select the model and how it should investigate the chosen incident job."
+					},
+					{
+						"id": "investigation_mode",
+						"title": "Investigation Mode",
+						"type": "select",
+						"value": "Agentic Investigation [agentic], Prepared Context [prepared]",
+						"caption": "Agentic mode uses tools. Prepared Context makes a single AI request with evidence in the prompt."
+					},
+					{
+						"id": "model",
+						"title": "AI Provider/Model",
+						"type": "text",
+						"variant": "text",
+						"value": "openai/gpt-5.6-luna",
+						"caption": "Enter the provider and model separated by a slash, for example `openai/gpt-5.6-luna`.",
+						"required": true
+					},
+					{
+						"id": "base_url",
+						"title": "AI Base URL",
+						"type": "text",
+						"variant": "text",
+						"value": "",
+						"caption": "Optional OpenAI-compatible endpoint, for example `http://localhost:11434/v1` for Ollama."
+					},
+					{
+						"id": "system_prompt_addition",
+						"title": "System Prompt Addition",
+						"type": "textarea",
+						"value": "",
+						"caption": "Optional infrastructure, runbook, and operational context to add to the protected diagnostic prompt."
+					},
+					{
+						"id": "fallback_to_prepared",
+						"title": "Fallback To Prepared Context",
+						"type": "checkbox",
+						"value": true,
+						"caption": "If the selected model rejects tool tools, retry using Prepared Context mode."
+					},
+					{
+						"id": "group_context",
+						"title": "Evidence Context",
+						"type": "group",
+						"caption": "Choose which surrounding xyOps signals the investigation may inspect."
+					},
+					{
+						"id": "historical_lookback",
+						"title": "Historical Lookback",
+						"type": "select",
+						"value": "1 Hour [3600], 6 Hours [21600], 24 Hours [86400], 7 Days [604800]",
+						"caption": "How far back related job and alert searches may look."
+					},
+					{
+						"id": "include_active_jobs",
+						"title": "Include Active Jobs",
+						"type": "checkbox",
+						"value": true,
+						"caption": "Allow agentic mode to correlate active jobs on the same event or server."
+					},
+					{
+						"id": "include_related_alerts",
+						"title": "Include Related Alerts",
+						"type": "checkbox",
+						"value": true,
+						"caption": "Allow the investigation to inspect related xyOps alert invocations."
+					},
+					{
+						"id": "redaction_patterns",
+						"title": "Additional Redaction Patterns",
+						"type": "textarea",
+						"value": "",
+						"caption": "Optional regular expressions, one per line, for sensitive values that must be removed before evidence reaches the AI provider."
+					},
+					{
+						"id": "group_limits",
+						"title": "Advanced Limits",
+						"type": "group",
+						"caption": "Bound model activity, evidence volume, workflow traversal, and runtime."
+					},
+					{
+						"id": "max_agent_steps",
+						"title": "Maximum Agent Steps",
+						"type": "text",
+						"variant": "number",
+						"range": "1 - 30 / 1",
+						"value": 10,
+						"caption": "Maximum AI generation steps in Agentic Investigation mode."
+					},
+					{
+						"id": "max_tool_calls",
+						"title": "Maximum Tool Calls",
+						"type": "text",
+						"variant": "number",
+						"range": "1 - 100 / 1",
+						"value": 20,
+						"caption": "Maximum read-only diagnostic tool calls made by the model."
+					},
+					{
+						"id": "max_evidence_size",
+						"title": "Maximum Evidence Size",
+						"type": "text",
+						"variant": "text",
+						"value": "250K",
+						"caption": "Maximum total UTF-8 evidence returned to the AI, e.g. `250K` or `1MB`."
+					},
+					{
+						"id": "max_log_result",
+						"title": "Maximum Log Result",
+						"type": "text",
+						"variant": "text",
+						"value": "64K",
+						"caption": "Maximum data returned by one log operation, e.g. `64K` or `1MB`."
+					},
+					{
+						"id": "max_logs",
+						"title": "Maximum Logs",
+						"type": "text",
+						"variant": "number",
+						"range": "1 - 25 / 1",
+						"value": 5,
+						"caption": "Maximum number of distinct Job logs downloaded or inspected."
+					},
+					{
+						"id": "workflow_depth",
+						"title": "Workflow Depth",
+						"type": "text",
+						"variant": "number",
+						"range": "0 - 20 / 1",
+						"value": 5,
+						"caption": "Maximum nested workflow levels to discover."
+					},
+					{
+						"id": "temperature",
+						"title": "Temperature",
+						"type": "text",
+						"variant": "number",
+						"range": "0 - 2 / any",
+						"value": 0.1,
+						"caption": "Controls model randomness. Lower values favor consistent diagnosis."
+					},
+					{
+						"id": "max_output_tokens",
+						"title": "Maximum Output Tokens",
+						"type": "text",
+						"variant": "number",
+						"range": "128 - 32768 / 1",
+						"value": 4096,
+						"caption": "Maximum tokens generated in the final model step."
+					}
+				]
+			}
+		}
+	]
+}

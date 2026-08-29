@@ -1,0 +1,48 @@
+{
+	"name": "@pixlcore/xyplug-ai-diagnosis",
+	"version": "1.0.0",
+	"description": "Evidence-based AI incident diagnosis for xyOps jobs and workflows.",
+	"author": "Joseph Huckaby <jhuckaby@pixlcore.com>",
+	"homepage": "https://github.com/pixlcore/xyplug-ai-diagnosis",
+	"license": "MIT",
+	"type": "module",
+	"engines": {
+		"node": ">=22"
+	},
+	"bin": {
+		"xyplug-ai-diagnosis": "index.js"
+	},
+	"scripts": {
+		"test": "node --test"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/pixlcore/xyplug-ai-diagnosis.git"
+	},
+	"bugs": {
+		"url": "https://github.com/pixlcore/xyplug-ai-diagnosis/issues"
+	},
+	"keywords": [
+		"xyops",
+		"ai",
+		"diagnosis",
+		"incident-response",
+		"sre",
+		"llm"
+	],
+	"dependencies": {
+		"@ai-sdk/anthropic": "^4.0.1",
+		"@ai-sdk/cohere": "^4.0.1",
+		"@ai-sdk/deepseek": "^3.0.1",
+		"@ai-sdk/google": "^4.0.2",
+		"@ai-sdk/groq": "^4.0.1",
+		"@ai-sdk/mistral": "^4.0.1",
+		"@ai-sdk/openai": "^4.0.2",
+		"@ai-sdk/openai-compatible": "^3.0.1",
+		"@ai-sdk/xai": "^4.0.2",
+		"ai": "^7.0.4"
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}
