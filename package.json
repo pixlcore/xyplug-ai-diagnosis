@@ -1,6 +1,6 @@
 {
 	"name": "@pixlcore/xyplug-ai-diagnosis",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Evidence-based AI incident diagnosis for xyOps jobs and workflows.",
 	"author": "Joseph Huckaby <jhuckaby@pixlcore.com>",
 	"homepage": "https://github.com/pixlcore/xyplug-ai-diagnosis",
@@ -31,16 +31,16 @@
 		"llm"
 	],
 	"dependencies": {
-		"@ai-sdk/anthropic": "^4.0.1",
-		"@ai-sdk/cohere": "^4.0.1",
-		"@ai-sdk/deepseek": "^3.0.1",
-		"@ai-sdk/google": "^4.0.2",
-		"@ai-sdk/groq": "^4.0.1",
-		"@ai-sdk/mistral": "^4.0.1",
-		"@ai-sdk/openai": "^4.0.2",
-		"@ai-sdk/openai-compatible": "^3.0.1",
-		"@ai-sdk/xai": "^4.0.2",
-		"ai": "^7.0.4"
+		"@ai-sdk/anthropic": "^4.0.110",
+		"@ai-sdk/cohere": "^4.0.88",
+		"@ai-sdk/deepseek": "^3.0.91",
+		"@ai-sdk/google": "^4.0.128",
+		"@ai-sdk/groq": "^4.0.88",
+		"@ai-sdk/mistral": "^4.0.91",
+		"@ai-sdk/openai": "^4.0.125",
+		"@ai-sdk/openai-compatible": "^3.0.96",
+		"@ai-sdk/xai": "^4.0.59",
+		"ai": "^7.0.183"
 	},
 	"publishConfig": {
 		"access": "public"
