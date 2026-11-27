@@ -1,6 +1,6 @@
 {
 	"name": "@pixlcore/xyplug-ai-diagnosis",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"description": "Evidence-based AI incident diagnosis for xyOps jobs and workflows.",
 	"author": "Joseph Huckaby <jhuckaby@pixlcore.com>",
 	"homepage": "https://github.com/pixlcore/xyplug-ai-diagnosis",

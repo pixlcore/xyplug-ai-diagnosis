@@ -11,7 +11,7 @@
 				"title": "AI Diagnosis",
 				"enabled": true,
 				"type": "event",
-				"command": "npx -y @pixlcore/xyplug-ai-diagnosis@1.0.0",
+				"command": "npx -y @pixlcore/xyplug-ai-diagnosis@1.0.2",
 				"script": "",
 				"kill": "all",
 				"notes": "Investigate failed xyOps jobs and workflows with bounded, read-only AI analysis.",
